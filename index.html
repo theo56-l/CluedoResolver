@@ -12,7 +12,7 @@ body.clean #entry{display:block!important}body.clean .hint:not(#sugInfo):not(#de
 #calc{position:sticky;top:0;z-index:9;background:var(--navy);color:#fff;padding:8px 12px;border-radius:0 0 10px 10px;font-size:13px;margin:-20px 0 12px}#calc progress{width:100%;height:8px;display:block;margin-top:4px;accent-color:var(--gold)}</style></head><body>
 <header><small>Édition personnalisée · enquête interactive</small><h1>CLUEDO — Carnet du détective</h1><p>Un moteur de contraintes exploite chaque information saisie.</p></header><main><div id="calc" class="hidden"><span id="calcTxt"></span><progress id="calcBar" max="100" value="0"></progress></div>
 <div class="modes"><button id="vClassic" type="button">Classique</button><button id="vClean" type="button">Épuré</button></div>
-<div class="actions"><button id="save">Enregistrer</button><button class="secondary" id="export">Exporter (JSON)</button><label class="btn">Importer<input id="import" type="file" accept=".json" hidden></label><button class="danger" id="reset">Nouvelle partie</button><span class="status" id="status">Sauvegarde automatique</span></div>
+<div class="actions"><button id="save">Enregistrer</button><button class="secondary" id="export">Exporter (JSON)</button><label class="btn">Importer<input id="import" type="file" accept=".json" hidden></label><button class="danger" id="reset">Nouvelle partie</button><span class="status" id="status" role="status">Sauvegarde automatique</span></div>
 <section id="setup" class="screen active">
 <div class="panel"><h2>1 · Configuration</h2><p class="hint">Nom de chaque joueur, dans l'ordre de jeu autour de la table. Coche « Moi ». Le nombre de cartes est facultatif : sans lui, l'appli suppose une distribution équitable (écart d'une carte au plus).</p>
 <div class="fields"><div class="field"><label>Nombre de joueurs</label><select id="count"><option>2</option><option>3</option><option>4</option><option selected>5</option><option>6</option></select></div><div class="field"><label>Premier joueur servi (facultatif)</label><select id="first"></select></div></div><p class="hint" id="dealHint"></p><div id="names"></div></div>
@@ -33,7 +33,7 @@ body.clean #entry{display:block!important}body.clean .hint:not(#sugInfo):not(#de
 <div class="panel" id="advPanel"><h2>Hypothèses recommandées</h2><div class="fields"><div class="field"><label>Objectif</label><select id="mode"></select></div><div class="field hidden" id="tw"><label>Carte à tester</label><select id="target"></select></div></div><div id="advice"></div></div></section>
 <section id="known" class="sub"><div class="panel"><h2>Mes cartes</h2><div id="myCards"></div></div><div class="panel"><h2>Qui possède quoi</h2><p class="hint">✓ certain · ✗ impossible · % = probabilité. Touche une case joueur pour fixer un fait connu hors tours (⊕ possède, ⊖ ne possède pas).</p><div style="overflow:auto"><table id="matrix"></table></div></div></section>
 <section id="history" class="sub"><div class="panel"><h2>Historique</h2><div class="history" id="historyList"></div></div></section></section></main>
-<div id="over" class="hidden"><div class="box"><div style="font-size:48px">🏆</div><h2 id="overT"></h2><p id="overS"></p><div class="sol" id="overSol"></div><div class="actions"><button id="overNew">Nouvelle partie</button><button class="secondary" id="overHist">Voir l'historique</button><button class="secondary" id="overClose">Fermer</button></div></div></div>
+<div id="over" class="hidden" role="dialog" aria-modal="true" aria-labelledby="overT"><div class="box"><div style="font-size:48px">🏆</div><h2 id="overT"></h2><p id="overS"></p><div class="sol" id="overSol"></div><div class="actions"><button id="overNew">Nouvelle partie</button><button class="secondary" id="overHist">Voir l'historique</button><button class="secondary" id="overClose">Fermer</button></div></div></div>
 <script>
 /* ===== Données ===== */
 const NM="Olive,Moutarde,Pervenche,Violet,Rose,Leblanc,Chandelier,Poignard,Barre de fer,Révolver,Corde,Clé anglaise,Salle de réception,Salle de billard,Jardin d'hiver,Salle à manger,Entrée,Cuisine,Bibliothèque,Salon,Bureau".split(","),
@@ -43,7 +43,7 @@ E=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"'
 num=v=>v===""||v==null?-1:+v,nv=x=>x>=0?x:"";
 /* S : état persistant. turn = {type,asker,c:[s,w,r],resp:""|"none"|nom,shown:carte|-1,acc:null|{p,c,ok}} ; location 0..n-1 = joueur, n = enveloppe */
 let ver=1,S={players:[],me:0,sizes:[],own:[],turns:[],idx:0,facts:{},started:false},R=null;
-const save=()=>{localStorage.setItem(KEY,JSON.stringify(S));$("status").textContent="Sauvegardé"};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));$("status").textContent="Sauvegardé"}catch(e){$("status").textContent="Sauvegarde impossible : stockage local indisponible"}};
 const pi=p=>S.players.indexOf(p),elim=i=>S.turns.slice(0,i).filter(t=>t.acc&&!t.acc.ok&&t.acc.p).map(t=>t.acc.p);
 
 /* ===== Moteur : modèle de contraintes ===== */
@@ -225,7 +225,7 @@ function renderDeduce(){
 const pp=p=>R.exact?Math.round(p*100):Math.min(99,Math.max(1,Math.round(p*100))),mine=()=>S.turns[S.idx]?.asker===S.players[S.me];
 function mineOnly(){const m=mine();$("mySug").classList.toggle("hidden",!m);$("advPanel").classList.toggle("hidden",!m)}
 let bj=0;
-var aj=0;
+let aj=0;
 async function accAlert(){const el=$("turnAlert"),id=++aj;el.innerHTML="";
  if(!S.started||document.body.classList.contains("clean")||!mine()||elim(S.idx).includes(S.turns[S.idx].asker))return;
  await compute(0);if(id!==aj||!R||R.bad||R.ver!==ver)return;
@@ -313,10 +313,11 @@ $("pos").onchange=()=>{const t=S.turns[S.idx],r=SEC[+$("pos").value];if(r&&!t.ro
 $("overClose").onclick=()=>$("over").classList.add("hidden");
 $("overNew").onclick=()=>{$("over").classList.add("hidden");$("reset").click()};
 $("overHist").onclick=()=>{$("over").classList.add("hidden");document.querySelector("[data-tab=history]").click()};
-$("reset").onclick=()=>{if(confirm("Effacer la partie en cours ?")){localStorage.removeItem(KEY);location.reload()}};
+$("reset").onclick=()=>{if(confirm("Effacer la partie en cours ?")){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}};
 $("export").onclick=()=>{const a=document.createElement("a"),u=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:"application/json"}));a.href=u;a.download="cluedo-partie.json";a.click();URL.revokeObjectURL(u)};
-$("import").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const o=JSON.parse(t);if(!Array.isArray(o.players)||!Array.isArray(o.turns)||!o.turns.length)throw 0;S={...S,...o,facts:o.facts||{}};save();location.reload()}catch(_){alert("Fichier de sauvegarde invalide.")}})};
-try{const old=JSON.parse(localStorage.getItem(KEY));if(old&&old.started)S={...S,...old}}catch(e){}
+function validSave(o){return o&&Array.isArray(o.players)&&o.players.length>0&&o.players.every(p=>typeof p==="string")&&Number.isInteger(o.me)&&o.me>=0&&o.me<o.players.length&&Array.isArray(o.turns)&&o.turns.length>0&&o.turns.every(x=>x&&typeof x==="object"&&typeof x.type==="string"&&Array.isArray(x.c))}
+$("import").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const o=JSON.parse(t);if(!validSave(o))throw 0;S={...S,...o,facts:o.facts||{}};save();location.reload()}catch(_){alert("Fichier de sauvegarde invalide.")}})};
+try{const old=JSON.parse(localStorage.getItem(KEY));if(validSave(old)&&old.started)S={...S,...old}}catch(e){}
 if(S.started){S.idx=Math.min(S.idx,S.turns.length-1);begin()}
 const VK="cluedo-vue";
 function setView(v){document.body.classList.toggle("clean",v==="clean");$("vClassic").classList.toggle("on",v!=="clean");$("vClean").classList.toggle("on",v==="clean");try{localStorage.setItem(VK,v)}catch(e){}if(S.started)showTurn()}
