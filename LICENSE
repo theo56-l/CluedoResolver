@@ -1,21 +1,24 @@
-MIT License
+Licence restrictive — CluedoResolver
+Copyright (c) 2026 theo56-l. Tous droits réservés.
 
-Copyright (c) 2026 theo56-l
+Le logiciel CluedoResolver (fichier index.html et l'ensemble de son code source)
+est protégé par le droit d'auteur. Sauf autorisation écrite préalable et expresse
+du titulaire des droits, aucun droit n'est accordé : nulle personne ne peut, à
+titre gratuit ou onéreux,
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+- reproduire, représenter, adapter, modifier ou traduire le logiciel ou son code ;
+- le diffuser, le publier, le céder, le prêter ou le sous-licencier, en tout ou
+  partie, sous quelque forme que ce soit ;
+- l'utiliser à des fins commerciales, y compris comme base d'un service, d'un
+  produit ou d'une solution dérivée ;
+- extraire ou réutiliser tout ou partie de son code dans un autre projet.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+Ces interdictions s'appliquent indistinctement à un usage commercial ou non
+commercial : toute réutilisation requiert l'accord écrit préalable du titulaire
+des droits.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+Pour demander une autorisation, contacter le titulaire des droits via le dépôt :
+https://github.com/theo56-l/CluedoResolver
+
+En l'absence de licence expresse et écrite, l'intégralité des droits d'auteur
+est réservée. Le logiciel est fourni « en l'état », sans garantie d'aucune sorte.
