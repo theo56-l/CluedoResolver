@@ -38,10 +38,15 @@ js/main.js        Événements et initialisation
 
 ## Utilisation
 
-Ouvrez simplement `index.html` dans un navigateur récent (Chrome, Firefox, Edge,
-Safari). Aucune installation n'est nécessaire.
+**Le plus simple : la version en ligne** — **[theo56-l.github.io/CluedoResolver](https://theo56-l.github.io/CluedoResolver/)**.
 
-Vous pouvez aussi utiliser la **version en ligne** : **[theo56-l.github.io/CluedoResolver](https://theo56-l.github.io/CluedoResolver/)**.
+Pour utiliser le projet en local, téléchargez **tout le dossier** et ouvrez
+`index.html` dans un navigateur récent (Chrome, Firefox, Edge, Safari). Aucune
+installation n'est nécessaire.
+
+⚠ **`index.html` ne fonctionne pas seul** : il a besoin des dossiers `css/` et
+`js/`, qui doivent rester à côté de lui. Si vous copiez uniquement le fichier
+HTML ailleurs, l'application ne démarrera pas.
 
 1. Renseignez les joueurs, cochez « Moi » et vos cartes en main.
 2. À chaque tour, saisissez l'hypothèse entendue et qui a montré une carte
