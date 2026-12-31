@@ -25,10 +25,23 @@ sans serveur et sans connexion : **aucune donnée ne quitte votre navigateur**.
 - **Diagnostic de contradiction** : l'application localise la configuration ou le
   tour à l'origine d'une incohérence de saisie.
 
+## Structure du projet
+
+```
+index.html        Page unique (structure HTML)
+css/style.css     Styles de l'application
+js/data.js        Données, état de la partie, sauvegarde locale
+js/engine.js      Moteur de contraintes : déductions, probabilités, recommandations
+js/ui.js          Affichage et rendu de l'interface
+js/main.js        Événements et initialisation
+```
+
 ## Utilisation
 
 Ouvrez simplement `index.html` dans un navigateur récent (Chrome, Firefox, Edge,
 Safari). Aucune installation n'est nécessaire.
+
+Vous pouvez aussi utiliser la **version en ligne** : **[theo56-l.github.io/CluedoResolver](https://theo56-l.github.io/CluedoResolver/)**.
 
 1. Renseignez les joueurs, cochez « Moi » et vos cartes en main.
 2. À chaque tour, saisissez l'hypothèse entendue et qui a montré une carte
